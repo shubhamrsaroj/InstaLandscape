@@ -1,0 +1,19 @@
+[package]
+name = "insta_landscape"
+version = "0.1.0"
+edition = "2021"
+description = "Desktop Instagram viewer with landscape video rotation and theater mode"
+
+[dependencies]
+tao = "0.30"
+wry = "0.47"
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

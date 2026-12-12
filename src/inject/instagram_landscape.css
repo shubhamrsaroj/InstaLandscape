@@ -1,0 +1,302 @@
+/* InstaLandscape — Injected Instagram Desktop Landscape & Theater Styles */
+
+:root {
+  --il-bg: rgba(18, 20, 24, 0.86);
+  --il-bg-hover: rgba(38, 42, 50, 0.95);
+  --il-border: rgba(255, 255, 255, 0.14);
+  --il-accent: #3b82f6;
+  --il-accent-soft: rgba(59, 130, 246, 0.22);
+  --il-text: #f3f4f6;
+  --il-muted: #9ca3af;
+}
+
+/* Subtle cinema backdrop when a video is rotated or in theater mode */
+#il-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: radial-gradient(circle at center, rgba(6, 8, 12, 0.88) 0%, rgba(4, 5, 8, 0.94) 100%);
+  pointer-events: none;
+  z-index: 2147483640;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#il-backdrop.il-visible {
+  opacity: 1;
+}
+
+#il-backdrop.il-theater {
+  background: rgba(4, 5, 8, 0.96);
+  pointer-events: none;
+}
+
+/* Active rotated video promoted to Top Layer via popover="manual" */
+video.il-active-video {
+  position: fixed !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: var(--il-left, 50vw) !important;
+  top: var(--il-top, 50vh) !important;
+  width: var(--il-w, auto) !important;
+  height: var(--il-h, auto) !important;
+  transform: var(--il-transform, translate(-50%, -50%)) !important;
+  object-fit: var(--il-fit, contain) !important;
+  clip-path: var(--il-clip, none) !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+  outline: none !important;
+  background: #000 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  transform-origin: center center !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.22s ease, height 0.22s ease !important;
+}
+
+video.il-active-video::backdrop {
+  background: transparent !important;
+}
+
+/* Floating HUD container (also promoted to Top Layer above the video) */
+#il-hud-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: none;
+  overflow: visible;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--il-text);
+  user-select: none;
+}
+
+#il-hud-root::backdrop {
+  background: transparent;
+}
+
+/* Quick Rotate Pill (appears smoothly near active Reel/video) */
+#il-quick-pill {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: var(--il-bg);
+  border: 1px solid var(--il-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#il-quick-pill.il-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#il-quick-pill.il-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.il-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--il-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.il-btn:hover {
+  background: var(--il-bg-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.il-btn:active {
+  transform: scale(0.95);
+}
+
+.il-btn.il-active {
+  background: var(--il-accent-soft);
+  border-color: rgba(59, 130, 246, 0.55);
+  color: #93c5fd;
+}
+
+.il-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.il-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0 2px;
+}
+
+/* Bottom Landscape Cinema Control Bar (visible when rotated or theater mode is active) */
+#il-player-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(14px);
+  width: min(820px, calc(100vw - 48px));
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(15, 17, 22, 0.9);
+  border: 1px solid var(--il-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+#il-player-bar.il-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.il-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.il-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--il-muted);
+  min-width: 36px;
+  text-align: center;
+}
+
+#il-seek {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+#il-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.il-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.il-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#il-volume {
+  width: 72px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+#il-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.il-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Desktop App Corner Status Toast */
+#il-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 17, 22, 0.92);
+  border: 1px solid var(--il-border);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#il-toast.il-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
